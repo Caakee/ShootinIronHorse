@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cb7wt260tnsmq"]
+
+[ext_resource type="Script" uid="uid://c1xlhhx4a7gvs" path="res://Reusables/Powerups/chest/powerup_chest.gd" id="1_l7wv4"]
+[ext_resource type="Texture2D" uid="uid://bvuelkp7ck1yk" path="res://Reusables/Powerups/chest/powerup chest.png" id="2_l7wv4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ioqdg"]
+size = Vector2(32, 20)
+
+[node name="powerup chest" type="StaticBody2D" unique_id=949175391]
+script = ExtResource("1_l7wv4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=714999730]
+texture = ExtResource("2_l7wv4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=438381805]
+shape = SubResource("RectangleShape2D_ioqdg")

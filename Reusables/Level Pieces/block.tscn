@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://oncxx7hqs4fc"]
+
+[ext_resource type="Texture2D" uid="uid://3ate68kly225" path="res://Misc Sprites/white square.png" id="1_im0tn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xfwl5"]
+size = Vector2(32, 32)
+
+[node name="block" type="StaticBody2D" unique_id=1657163226 groups=["walls"]]
+z_index = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=65774089]
+texture = ExtResource("1_im0tn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=407926245]
+shape = SubResource("RectangleShape2D_xfwl5")

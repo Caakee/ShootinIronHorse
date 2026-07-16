@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b2oidk77m38y1"]
+
+[ext_resource type="Texture2D" uid="uid://dx5bk4xm12o05" path="res://Misc Sprites/pistol.png" id="1_5furc"]
+[ext_resource type="Script" uid="uid://bupij2swrvdmg" path="res://Guns/General/Gun Classes/enemy_gun.gd" id="2_fm6wu"]
+
+[node name="enemy_gun" type="Sprite2D" unique_id=1912059134]
+texture = ExtResource("1_5furc")
+script = ExtResource("2_fm6wu")

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cb7wt260tnsmq"]
+
+[ext_resource type="Script" uid="uid://c1xlhhx4a7gvs" path="res://Reusables/Powerups/Chests/powerup_chest.gd" id="1_l7wv4"]
+[ext_resource type="Texture2D" uid="uid://bvuelkp7ck1yk" path="res://Reusables/Powerups/Chests/Sprites/powerup chest.png" id="2_l7wv4"]
+[ext_resource type="AudioStream" uid="uid://dfiteu1bq8hwy" path="res://General Sounds/failure.wav" id="3_1tevs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ioqdg"]
+resource_local_to_scene = true
+size = Vector2(32, 20)
+
+[node name="powerup chest" type="StaticBody2D" unique_id=949175391]
+z_index = -8
+script = ExtResource("1_l7wv4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=714999730]
+texture = ExtResource("2_l7wv4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=438381805]
+shape = SubResource("RectangleShape2D_ioqdg")
+one_way_collision = true
+
+[node name="Failure SFX" type="AudioStreamPlayer" parent="." unique_id=1253710658]
+stream = ExtResource("3_1tevs")

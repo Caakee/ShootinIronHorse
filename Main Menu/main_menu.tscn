@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://w8llp37u4ecm"]
+
+[ext_resource type="Texture2D" uid="uid://ddvbvjhx2suwg" path="res://Main Menu/main menu background.jpg" id="1_1ajju"]
+[ext_resource type="PackedScene" uid="uid://prp1epvvwe6w" path="res://Reusables/Menu/menu.tscn" id="2_rjeep"]
+
+[node name="main_menu" type="Control" unique_id=993658966]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=77446036]
+layout_mode = 0
+offset_right = 1279.822
+offset_bottom = 946.0
+texture = ExtResource("1_1ajju")
+
+[node name="menu" parent="." unique_id=1299277110 instance=ExtResource("2_rjeep")]
+layout_mode = 1
+offset_left = 640.0
+offset_top = 360.0
+offset_right = 640.0
+offset_bottom = 360.0
+scale = Vector2(2, 2)
+label_text = "SHOOTIN' IRON HORSE"
+
+[node name="Label" parent="menu/VBoxContainer/Control" parent_id_path=PackedInt32Array(1299277110, 1101523124) index="0" unique_id=1922764073]
+theme_override_font_sizes/font_size = 50
+
+[editable path="menu"]

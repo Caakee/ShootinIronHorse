@@ -1,0 +1,227 @@
+[gd_scene format=3 uid="uid://cqhjulskmrw8g"]
+
+[ext_resource type="Script" uid="uid://cyenwukk0voiv" path="res://Player/Scripts/player.gd" id="1_k53q1"]
+[ext_resource type="Texture2D" uid="uid://cp7eudr6witvq" path="res://Player/Sprites/cowboy.png" id="2_k53q1"]
+[ext_resource type="Script" uid="uid://7nwv3g712j2h" path="res://Player/Scripts/camera_2d.gd" id="3_vtle1"]
+[ext_resource type="AudioStream" uid="uid://jbuye2abrv8m" path="res://Player/Sounds/jump.wav" id="4_od3ui"]
+[ext_resource type="Script" uid="uid://bjh8w2tx5m7l7" path="res://Player/Scripts/canvas_layer.gd" id="5_k53q1"]
+[ext_resource type="AudioStream" uid="uid://c1wivhmtuvmrg" path="res://Player/Sounds/dash sfx.mp3" id="5_vtle1"]
+[ext_resource type="AudioStream" uid="uid://b84j03cyu3y8d" path="res://Player/Sounds/revive sfx.wav" id="6_od3ui"]
+[ext_resource type="Texture2D" uid="uid://bim6un141pom3" path="res://Reusables/Powerups/Pickups/Sprites/dash powerup.png" id="8_od3ui"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_od3ui"]
+size = Vector2(18, 30)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vtle1"]
+bg_color = Color(0.4236506, 0.42365065, 0.42365053, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_od3ui"]
+bg_color = Color(0.3764706, 0.8352941, 0.5568628, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_00tjw"]
+bg_color = Color(0.42352942, 0.42352942, 0.42352942, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x3vf3"]
+bg_color = Color(0.48982137, 0.55203664, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[node name="player" type="CharacterBody2D" unique_id=273650232 groups=["player"]]
+z_index = 20
+collision_layer = 2
+script = ExtResource("1_k53q1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=739730592]
+texture_filter = 1
+position = Vector2(0, 16)
+texture = ExtResource("2_k53q1")
+offset = Vector2(0, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1335588462]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_od3ui")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=824132589]
+script = ExtResource("3_vtle1")
+
+[node name="Interact Raycast" type="RayCast2D" parent="." unique_id=473951255]
+scale = Vector2(1.5, 1)
+target_position = Vector2(32, 0)
+
+[node name="Timers" type="Node" parent="." unique_id=1072420743]
+
+[node name="Jump Buffer Timer" type="Timer" parent="Timers" unique_id=118621679]
+wait_time = 0.08
+one_shot = true
+
+[node name="Coyote Timer" type="Timer" parent="Timers" unique_id=1209673277]
+wait_time = 0.1
+one_shot = true
+
+[node name="Scroll Delay" type="Timer" parent="Timers" unique_id=1727552067]
+wait_time = 0.08
+one_shot = true
+
+[node name="I-Frames" type="Timer" parent="Timers" unique_id=1815511975]
+wait_time = 0.4
+one_shot = true
+
+[node name="Dash Recharge" type="Timer" parent="Timers" unique_id=2004937221]
+wait_time = 2.0
+one_shot = true
+
+[node name="Sounds" type="Node" parent="." unique_id=653049601]
+
+[node name="Jump SFX" type="AudioStreamPlayer" parent="Sounds" unique_id=1873762351]
+stream = ExtResource("4_od3ui")
+volume_db = -15.0
+
+[node name="Dash SFX" type="AudioStreamPlayer" parent="Sounds" unique_id=1432447690]
+stream = ExtResource("5_vtle1")
+
+[node name="Revive SFX" type="AudioStreamPlayer" parent="Sounds" unique_id=302532661]
+stream = ExtResource("6_od3ui")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1830018505]
+script = ExtResource("5_k53q1")
+
+[node name="Control" type="Control" parent="HUD" unique_id=1910795181]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Ammo" type="Control" parent="HUD/Control" unique_id=2113706624]
+anchors_preset = 0
+
+[node name="Mag Label" type="Label" parent="HUD/Control/Ammo" unique_id=1620802019]
+layout_mode = 0
+offset_left = 1134.0
+offset_top = 676.0
+offset_right = 1280.0
+offset_bottom = 699.0
+text = "MAG"
+horizontal_alignment = 2
+
+[node name="Stock Label" type="Label" parent="HUD/Control/Ammo" unique_id=1267423924]
+layout_mode = 0
+offset_left = 1134.0
+offset_top = 697.0
+offset_right = 1280.0
+offset_bottom = 720.0
+text = "STOCK"
+horizontal_alignment = 2
+
+[node name="Ammo Line" type="Line2D" parent="HUD/Control/Ammo" unique_id=251242003]
+position = Vector2(1263.0001, 699)
+scale = Vector2(26.500011, 1)
+points = PackedVector2Array(-0.8, 0, 0.6037674, 0)
+width = 1.0
+
+[node name="Health Bar" type="ProgressBar" parent="HUD/Control" unique_id=764623374]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -159.0
+offset_top = -32.0
+offset_right = 159.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_styles/background = SubResource("StyleBoxFlat_vtle1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_od3ui")
+step = 1.0
+show_percentage = false
+
+[node name="Health Label" type="Label" parent="HUD/Control/Health Bar" unique_id=1311737963]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -51.0
+offset_top = -25.0
+offset_right = 51.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 2
+text = "HEALTH"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Dashes" type="Control" parent="HUD/Control" unique_id=354452943]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Dash Icon" type="Sprite2D" parent="HUD/Control/Dashes" unique_id=1338920936]
+position = Vector2(13, 691)
+texture = ExtResource("8_od3ui")
+
+[node name="Dash Recharge Bar" type="ProgressBar" parent="HUD/Control/Dashes" unique_id=1901057662]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 702.0
+offset_right = 50.0
+offset_bottom = 715.0
+theme_override_styles/background = SubResource("StyleBoxFlat_00tjw")
+theme_override_styles/fill = SubResource("StyleBoxFlat_x3vf3")
+show_percentage = false
+
+[node name="Dash Label" type="Label" parent="HUD/Control/Dashes" unique_id=1806161470]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = 638.0
+offset_right = 87.0
+offset_bottom = 661.0
+grow_vertical = 0
+text = "DASHES"
+
+[node name="Interact Prompt" type="Label" parent="HUD" unique_id=1545467673]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -70.0
+offset_top = -65.0
+offset_right = 70.0
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Press F to interact"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="timeout" from="Timers/I-Frames" to="." method="_on_i_frames_timeout"]
+[connection signal="timeout" from="Timers/Dash Recharge" to="." method="_on_dash_recharge_timeout"]

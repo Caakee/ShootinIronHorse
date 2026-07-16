@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dgswclqvgbh5c"]
+
+[ext_resource type="Script" uid="uid://dpndogqbljl2o" path="res://Reusables/Hoverable Icon/hoverable_icon.gd" id="2_ep3u2"]
+
+
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jp85o"]
+bg_color = Color(0.17283267, 0.17283267, 0.17283258, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_left = 1.0
+expand_margin_right = 1.0
+
+[node name="hoverable_icon" type="TextureRect" unique_id=309045693]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ep3u2")
+
+[node name="Hint Label" type="Label" parent="." unique_id=1907656732]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -8.0
+offset_right = 22.0
+offset_bottom = 8.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_jp85o")
+text = "hint"
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

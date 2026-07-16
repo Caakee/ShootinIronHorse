@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dwd3h6up5gfe"]
+
+[ext_resource type="Texture2D" uid="uid://btiv2dbtn0jf8" path="res://Guns/Sniper Rifle/M24.png" id="1_t5vbn"]
+[ext_resource type="Script" uid="uid://uawftyu4rkty" path="res://Guns/Sniper Rifle/sniper_rifle.gd" id="2_kldm3"]
+
+[node name="sniper_rifle" type="Sprite2D" unique_id=1702351032 node_paths=PackedStringArray("muzzle")]
+texture = ExtResource("1_t5vbn")
+script = ExtResource("2_kldm3")
+muzzle = NodePath("Marker2D")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=201849448]
+position = Vector2(21, -2)

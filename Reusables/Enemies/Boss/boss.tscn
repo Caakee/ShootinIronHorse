@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://3lkbuvuj58xq"]
+
+[ext_resource type="Texture2D" uid="uid://bu4rp8aqslqs4" path="res://Reusables/Enemies/Boss/boss.png" id="1_1fd7j"]
+[ext_resource type="Script" uid="uid://cxo4los7l77i8" path="res://Reusables/Enemies/Boss/boss.gd" id="1_y0xea"]
+[ext_resource type="Texture2D" uid="uid://tgpq0pavifef" path="res://Reusables/Enemies/Boss/electricity.png" id="3_hix4a"]
+[ext_resource type="AudioStream" uid="uid://en3pro0wg1lv" path="res://Reusables/Enemies/Drone/drone shoot.wav" id="4_6dy4j"]
+[ext_resource type="AudioStream" uid="uid://d1iwij2kkpijy" path="res://Reusables/Enemies/Boss/Sounds/earthquake.wav" id="5_hluhs"]
+[ext_resource type="AudioStream" uid="uid://y1ck8oprw7mb" path="res://Reusables/Enemies/Boss/Sounds/jump.wav" id="6_hluhs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1fd7j"]
+size = Vector2(311, 316)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1fd7j"]
+radius = 111.0045
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y0xea"]
+size = Vector2(90, 135)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hix4a"]
+size = Vector2(917, 39)
+
+[node name="boss" type="CharacterBody2D" unique_id=442740012 node_paths=PackedStringArray("muzzle", "sprite_2d", "hitbox")]
+collision_layer = 2
+script = ExtResource("1_y0xea")
+muzzle = NodePath("Muzzle")
+sprite_2d = NodePath("Sprite2D")
+hitbox = NodePath("Area2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1850150257]
+texture = ExtResource("1_1fd7j")
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 320)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1755494114]
+position = Vector2(-0.5, 2)
+shape = SubResource("RectangleShape2D_1fd7j")
+
+[node name="Attack Timer" type="Timer" parent="." unique_id=715148980]
+one_shot = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1331602803]
+collision_mask = 2
+
+[node name="Body Hitbox" type="CollisionShape2D" parent="Area2D" unique_id=82327173]
+position = Vector2(0, -45)
+shape = SubResource("CircleShape2D_1fd7j")
+
+[node name="Left Leg Hitbox" type="CollisionShape2D" parent="Area2D" unique_id=2051730477]
+position = Vector2(-95, 92.5)
+shape = SubResource("RectangleShape2D_y0xea")
+
+[node name="Right Leg Hitbox" type="CollisionShape2D" parent="Area2D" unique_id=213986588]
+position = Vector2(95, 92)
+shape = SubResource("RectangleShape2D_y0xea")
+
+[node name="Shockwave Hitbox" type="CollisionShape2D" parent="Area2D" unique_id=1868632491]
+position = Vector2(0, 160)
+shape = SubResource("RectangleShape2D_hix4a")
+disabled = true
+
+[node name="Electricity" type="Sprite2D" parent="Area2D/Shockwave Hitbox" unique_id=2050055521]
+visible = false
+position = Vector2(-33.49998, -11.000004)
+scale = Vector2(10.61, 1.714286)
+texture = ExtResource("3_hix4a")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=173765084]
+position = Vector2(0, -70)
+
+[node name="Sounds" type="Node" parent="." unique_id=1305765787]
+
+[node name="Shooting SFX" type="AudioStreamPlayer" parent="Sounds" unique_id=1992385401]
+stream = ExtResource("4_6dy4j")
+volume_db = -10.0
+
+[node name="Earthquake SFX" type="AudioStreamPlayer" parent="Sounds" unique_id=609167062]
+stream = ExtResource("5_hluhs")
+
+[node name="Jumping SFX" type="AudioStreamPlayer" parent="Sounds" unique_id=86827945]
+stream = ExtResource("6_hluhs")
+
+[connection signal="timeout" from="Attack Timer" to="." method="_on_attack_timer_timeout"]

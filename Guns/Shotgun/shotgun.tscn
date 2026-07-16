@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dx4jfd5o2u0ii"]
+
+[ext_resource type="Script" uid="uid://c0va0bnoiurg0" path="res://Guns/Shotgun/shotgun.gd" id="1_0ym6k"]
+[ext_resource type="Texture2D" uid="uid://bkr074oxkn4hl" path="res://Guns/Shotgun/SawedOffShotgun.png" id="1_6b7bm"]
+
+[node name="shotgun" type="Sprite2D" unique_id=632578577 node_paths=PackedStringArray("muzzle")]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_6b7bm")
+script = ExtResource("1_0ym6k")
+muzzle = NodePath("Marker2D")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1479356859]
+position = Vector2(14, -3)

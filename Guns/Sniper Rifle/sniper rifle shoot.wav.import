@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dkmcsn6da6yg5"
+path="res://.godot/imported/sniper rifle shoot.wav-f62ab2c28a5a390a4444d3a55b2f4e48.sample"
+
+[deps]
+
+source_file="res://Guns/Sniper Rifle/sniper rifle shoot.wav"
+dest_files=["res://.godot/imported/sniper rifle shoot.wav-f62ab2c28a5a390a4444d3a55b2f4e48.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

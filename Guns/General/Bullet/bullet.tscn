@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bjm0m85w1f2a3"]
+
+[ext_resource type="Script" uid="uid://bjdjun5ismbub" path="res://Guns/General/Bullet/bullet_class.gd" id="1_6xnnl"]
+[ext_resource type="Texture2D" uid="uid://dvjjtlv0udd34" path="res://Guns/Pistol/PistolAmmoSmall.png" id="2_6xnnl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6xnnl"]
+size = Vector2(16, 8)
+
+[node name="Bullet" type="Area2D" unique_id=1480533560]
+script = ExtResource("1_6xnnl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1004012978]
+position = Vector2(3.8146973e-06, 3.8146973e-06)
+texture = ExtResource("2_6xnnl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=285793442]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_6xnnl")

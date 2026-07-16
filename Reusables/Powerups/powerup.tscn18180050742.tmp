@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://khop2b62f5ec"]
+
+[ext_resource type="Texture2D" uid="uid://do6ceygixb1y4" path="res://Reusables/Powerups/Sprites/powerup_background.png" id="1_35c51"]
+[ext_resource type="Script" uid="uid://ds7ap2sh6qrvu" path="res://Reusables/Powerups/powerup_class.gd" id="1_esohy"]
+[ext_resource type="Texture2D" uid="uid://dx5bk4xm12o05" path="res://Misc Sprites/pistol.png" id="3_esohy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bmcu1"]
+radius = 13.0
+
+[node name="powerup" type="Area2D" unique_id=982725637]
+collision_mask = 2
+script = ExtResource("1_esohy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=273996946]
+shape = SubResource("CircleShape2D_bmcu1")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1880828433]
+modulate = Color(1.4586968, 1.4586968, 1.4586968, 1)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_35c51")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1375571785]
+texture = ExtResource("3_esohy")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

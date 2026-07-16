@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bhv0ee4rf5o6e"
+path="res://.godot/imported/shotgun shoot.wav-3e6ba3f6503f08c4208ad8136150f256.sample"
+
+[deps]
+
+source_file="res://Guns/Shotgun/shotgun shoot.wav"
+dest_files=["res://.godot/imported/shotgun shoot.wav-3e6ba3f6503f08c4208ad8136150f256.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

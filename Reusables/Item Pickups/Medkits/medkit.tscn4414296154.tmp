@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b0dkntb1ya0rj"]
+
+[ext_resource type="Script" uid="uid://ctbedfsscbe6j" path="res://Reusables/Medkit/medkit.gd" id="1_3elvh"]
+[ext_resource type="Texture2D" uid="uid://bj2tj8ts0125d" path="res://Reusables/Powerups/Sprites/max_health powerup.png" id="2_albfq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_22oi4"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3elvh"]
+size = Vector2(16, 16)
+
+[node name="medkit" type="Area2D" unique_id=1592996955]
+collision_mask = 2
+script = ExtResource("1_3elvh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2074805318]
+texture = ExtResource("2_albfq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1031844031]
+shape = SubResource("RectangleShape2D_22oi4")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1970530905]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=930129028]
+shape = SubResource("RectangleShape2D_3elvh")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

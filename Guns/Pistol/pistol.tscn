@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d0kfy0h53uwsc"]
+
+[ext_resource type="Texture2D" uid="uid://dnj6wxhx652sf" path="res://Guns/Pistol/M92.png" id="1_jw2uy"]
+[ext_resource type="Script" uid="uid://43bvfqv8tdyo" path="res://Guns/General/Gun Classes/player_gun.gd" id="2_jw2uy"]
+
+[node name="Pistol" type="Sprite2D" unique_id=89371929 node_paths=PackedStringArray("muzzle")]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_jw2uy")
+script = ExtResource("2_jw2uy")
+muzzle = NodePath("Marker2D")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1406700135]
+position = Vector2(8, -3.3333333)

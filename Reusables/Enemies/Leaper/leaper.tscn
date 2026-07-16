@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://s164w18p0xmh"]
+
+[ext_resource type="Script" uid="uid://dxwxyvihog5bx" path="res://Reusables/Enemies/Leaper/leaper.gd" id="1_dydli"]
+[ext_resource type="Texture2D" uid="uid://dtw7m8cuccnn6" path="res://Reusables/Enemies/Leaper/Steampunk_Robot.png" id="2_dydli"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pq187"]
+radius = 11.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a2337"]
+radius = 5.0
+height = 15.885571
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wgswx"]
+radius = 6.0
+height = 22.0
+
+[node name="leaper" type="CharacterBody2D" unique_id=191057623 node_paths=PackedStringArray("sprite_2d", "hitbox")]
+collision_layer = 2
+script = ExtResource("1_dydli")
+sprite_2d = NodePath("Sprite2D")
+hitbox = NodePath("Area2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1043533328]
+texture = ExtResource("2_dydli")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=424152364]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_pq187")
+
+[node name="Floor Raycast" type="RayCast2D" parent="." unique_id=212099363]
+position = Vector2(11, 0)
+target_position = Vector2(0, 17)
+collision_mask = 5
+
+[node name="Vision Raycast" type="RayCast2D" parent="." unique_id=392161697]
+target_position = Vector2(100, 0)
+collision_mask = 3
+
+[node name="Leap Timer" type="Timer" parent="." unique_id=537020159]
+wait_time = 0.75
+one_shot = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=171571846]
+scale = Vector2(1, 1.0072033)
+collision_mask = 2
+
+[node name="Body Hitbox" type="CollisionShape2D" parent="Area2D" unique_id=1802362572]
+position = Vector2(0, 7.9427853)
+shape = SubResource("CapsuleShape2D_a2337")
+
+[node name="Head Hitbox" type="CollisionShape2D" parent="Area2D" unique_id=1624910625]
+position = Vector2(0, -4.964241)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_wgswx")
+
+[connection signal="timeout" from="Leap Timer" to="." method="_on_leap_timer_timeout"]

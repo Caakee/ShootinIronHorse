@@ -1,0 +1,88 @@
+[gd_scene format=4 uid="uid://kxa3bfsnl2jx"]
+
+[ext_resource type="PackedScene" uid="uid://cqhjulskmrw8g" path="res://Player/player.tscn" id="1_0ywqb"]
+[ext_resource type="Texture2D" uid="uid://d1q0dv2kvyl6h" path="res://Levels/Background Sprites/sky.png" id="3_hgvsg"]
+[ext_resource type="Script" uid="uid://uxgc0f14e411" path="res://Levels/Town/level_transition.gd" id="3_vuety"]
+[ext_resource type="PackedScene" uid="uid://bpyeqd71pid0s" path="res://Reusables/Level Pieces/Building/building.tscn" id="4_mspef"]
+[ext_resource type="PackedScene" uid="uid://c1l7tb2aack14" path="res://Reusables/Level Pieces/Tiles/tile_map_layer.tscn" id="5_hgvsg"]
+[ext_resource type="Texture2D" uid="uid://cu2mnpdrg20u3" path="res://Levels/Background Sprites/ground.png" id="6_453f4"]
+[ext_resource type="Texture2D" uid="uid://cg856620j05g" path="res://Levels/Town/hop train.png" id="6_qrkxm"]
+[ext_resource type="Texture2D" uid="uid://b4cn1mmys4fll" path="res://Reusables/Level Pieces/Building/Sprites/gun shop.png" id="7_c4tmm"]
+[ext_resource type="Texture2D" uid="uid://bekv8et4xvi3o" path="res://Reusables/Level Pieces/Building/Sprites/mobility shop.png" id="7_x2eww"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mspef"]
+size = Vector2(16, 464)
+
+[node name="Town" type="Node2D" unique_id=976556494]
+
+[node name="player" parent="." unique_id=273650232 instance=ExtResource("1_0ywqb")]
+position = Vector2(32, -16)
+camera_limit_left = 0
+camera_limit_right = 1270
+
+[node name="TileMapLayer" parent="." unique_id=1234310493 instance=ExtResource("5_hgvsg")]
+position = Vector2(0, 16)
+tile_map_data = PackedByteArray("AAALAP//AQAGAAIAAAAMAP//AQAGAAIAAAANAP//AQAGAAIAAAAOAP//AQAGAAIAAAAPAP//AQAGAAIAAAAQAP//AQAGAAIAAAARAP//AQAGAAIAAAASAP//AQAGAAIAAAATAP//AQAGAAIAAAAUAP//AQAGAAIAAAAYAP//AQAGAAIAAAAZAP//AQAGAAIAAAAaAP//AQAGAAIAAAAbAP//AQAGAAIAAAAcAP//AQAGAAIAAAAdAP//AQAGAAIAAAAeAP//AQAGAAIAAAAfAP//AQAGAAIAAAAgAP//AQAGAAIAAAAhAP//AQAGAAIAAAAiAP//AQAGAAIAAAAjAP//AQAGAAIAAAAkAP//AQAGAAIAAAAlAP//AQAGAAIAAAAmAP//AQAGAAIAAAAnAP//AQAGAAIAAAAoAP//AQAGAAIAAAApAP//AQAGAAIAAAAqAP//AQAGAAIAAAArAP//AQAGAAIAAAAsAP//AQAGAAIAAAAtAP//AQAGAAIAAAAuAP//AQAGAAIAAAAvAP//AQAGAAIAAAAwAP//AQAGAAIAAAAxAP//AQAGAAIAAAAyAP//AQAGAAIAAAD/////AQAFAAIAAAD///7/AQAFAAEAAAD///3/AQAFAAEAAAD///z/AQAFAAEAAAD///v/AQAFAAEAAAD///r/AQAFAAEAAAD///H/AQAFAAEAAAD///D/AQAFAAEAAAD//+//AQAFAAEAAAD//+7/AQAFAAEAAAD//+3/AQAFAAEAAAD//+z/AQAFAAEAAAD//+v/AQAFAAEAAAD//+r/AQAFAAEAAAD//+n/AQAFAAEAAAD//+j/AQAFAAEAAAD//+f/AQAFAAEAAAD//+b/AQAFAAEAAAD//+X/AQAFAAEAAAD//+T/AQAFAAEAAAD//+P/AQAFAAEAAAD//+L/AQAFAAEAAAAzAP//AQAGAAIAAAA0AP//AQAGAAIAAAA1AP//AQAGAAIAAAA2AP//AQAGAAIAAAA3AP//AQAGAAIAAAA4AP//AQAGAAIAAAA5AP//AQAGAAIAAAA7AP//AQAGAAIAAAA6AP//AQAGAAIAAAA8AP//AQAGAAIAAAA9AP//AQAGAAIAAAA+AP//AQAGAAIAAAA/AP//AQAGAAIAAABAAP//AQAGAAIAAABBAP//AQAGAAIAAABDAP//AQAGAAIAAABEAP//AQAGAAIAAABFAP//AQAGAAIAAABGAP//AQAGAAIAAABHAP//AQAGAAIAAABIAP//AQAGAAIAAABJAP//AQAGAAIAAABKAP//AQAGAAIAAAAWAP//AQAGAAIAAAAXAP//AQAGAAIAAAAVAP//AQAGAAIAAABCAP//AQAGAAIAAABLAP//AQAGAAIAAABMAP//AQAGAAIAAABNAP//AQAGAAIAAABOAP//AQAGAAIAAABPAP//AQAGAAIAAABQAP//AQAGAAIAAAAAAP//AQAGAAIAAAABAP//AQAGAAIAAAACAP//AQAGAAIAAAADAP//AQAGAAIAAAAEAP//AQAGAAIAAAAFAP//AQAGAAIAAAAGAP//AQAGAAIAAAAHAP//AQAGAAIAAAAIAP//AQAGAAIAAAAJAP//AQAGAAIAAAAKAP//AQAGAAIAAAD+//f/AQAFAAEAAAD+//j/AQAFAAEAAAD+//n/AQAFAAEAAAD+//T/AQAFAAEAAAD+//X/AQAFAAEAAAD+//b/AQAFAAEAAAD+//L/AQAFAAEAAAD+//P/AQAFAAEAAAA=")
+
+[node name="Level Transition" type="Area2D" parent="." unique_id=394718693]
+position = Vector2(923, 15)
+collision_mask = 2
+script = ExtResource("3_vuety")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level Transition" unique_id=1126733218]
+position = Vector2(365, -247)
+shape = SubResource("RectangleShape2D_mspef")
+
+[node name="Background" type="Node" parent="." unique_id=1031292844]
+
+[node name="Ground" type="Sprite2D" parent="Background" unique_id=1962921305]
+position = Vector2(598, 356)
+texture = ExtResource("6_453f4")
+
+[node name="Parallax2D" type="Parallax2D" parent="Background" unique_id=1895403672]
+z_index = -50
+scroll_scale = Vector2(0.1, 0.1)
+scroll_offset = Vector2(0, -39)
+repeat_size = Vector2(1280, 0)
+autoscroll = Vector2(-30, 0)
+
+[node name="Sky" type="Sprite2D" parent="Background/Parallax2D" unique_id=245701542]
+z_index = -50
+position = Vector2(639.99994, 361.00003)
+scale = Vector2(2.667892, 2.6544123)
+texture = ExtResource("3_hgvsg")
+
+[node name="hop train" type="Sprite2D" parent="Background" unique_id=1176879867]
+position = Vector2(1214, -73)
+texture = ExtResource("6_qrkxm")
+
+[node name="Names Label" type="Label" parent="Background" unique_id=1952274913]
+offset_left = 458.0
+offset_top = -503.0
+offset_right = 784.0
+offset_bottom = -480.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+text = "game by dylan auslander and daniel talley"
+
+[node name="building" parent="." unique_id=275019030 instance=ExtResource("4_mspef")]
+position = Vector2(271, -75)
+texture = ExtResource("7_x2eww")
+item_1_index = 3
+item_2_index = 4
+item_3_index = 5
+
+[node name="building2" parent="." unique_id=1726872891 instance=ExtResource("4_mspef")]
+position = Vector2(621, -75)
+item_1_index = 6
+item_2_index = 7
+item_3_index = 8
+
+[node name="building3" parent="." unique_id=1136377325 instance=ExtResource("4_mspef")]
+position = Vector2(971, -75)
+texture = ExtResource("7_c4tmm")
+item_2_index = 1
+item_3_index = 2
+
+[connection signal="body_entered" from="Level Transition" to="Level Transition" method="_on_body_entered"]

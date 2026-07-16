@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cekpu47xjaugr"
+path="res://.godot/imported/reload start.mp3-60946dd151dbee74d1a1a658ab662adf.mp3str"
+
+[deps]
+
+source_file="res://Guns/General/Sounds/reload start.mp3"
+dest_files=["res://.godot/imported/reload start.mp3-60946dd151dbee74d1a1a658ab662adf.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

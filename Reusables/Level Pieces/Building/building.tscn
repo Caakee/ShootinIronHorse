@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bpyeqd71pid0s"]
+
+[ext_resource type="Script" uid="uid://6maw0d6u0nv6" path="res://Reusables/Level Pieces/Building/building.gd" id="1_cbv00"]
+[ext_resource type="Shader" uid="uid://jfasnca0a5si" path="res://Shaders/decay.gdshader" id="2_iretx"]
+[ext_resource type="Texture2D" uid="uid://bj2tj8ts0125d" path="res://Reusables/Powerups/Pickups/Sprites/max health powerup.png" id="3_3qebb"]
+[ext_resource type="Texture2D" uid="uid://ccw5is7mrhjt2" path="res://Reusables/Level Pieces/Building/Sprites/hospital.png" id="3_iretx"]
+[ext_resource type="AudioStream" uid="uid://dfiteu1bq8hwy" path="res://General Sounds/failure.wav" id="4_gvaop"]
+[ext_resource type="AudioStream" uid="uid://chx3qmfg0pwyg" path="res://Reusables/Level Pieces/Building/success.mp3" id="4_iretx"]
+
+[sub_resource type="Gradient" id="Gradient_iretx"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_iretx"]
+noise_type = 3
+frequency = 0.1
+fractal_lacunarity = 3.0
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_suwwg"]
+width = 320
+height = 180
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_iretx")
+color_ramp = SubResource("Gradient_iretx")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_suwwg"]
+resource_local_to_scene = true
+shader = ExtResource("2_iretx")
+shader_parameter/sensitivity = 0.6000000285
+shader_parameter/material_type = 4
+shader_parameter/import_new_color = Vector3(0, 0, 0)
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_suwwg")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3qebb"]
+size = Vector2(100, 75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cbv00"]
+size = Vector2(100, 75)
+
+[node name="building" type="StaticBody2D" unique_id=275019030]
+scale = Vector2(2, 2)
+script = ExtResource("1_cbv00")
+texture = ExtResource("3_iretx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1860096027]
+material = SubResource("ShaderMaterial_suwwg")
+position = Vector2(1.9073486e-06, 1.9073486e-06)
+texture = ExtResource("3_iretx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1625512367]
+shape = SubResource("RectangleShape2D_3qebb")
+one_way_collision = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=246502310]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1927322844]
+shape = SubResource("RectangleShape2D_cbv00")
+
+[node name="Menu" type="Node2D" parent="." unique_id=1789752016]
+visible = false
+position = Vector2(-29, -60.5)
+
+[node name="ColorRect" type="ColorRect" parent="Menu" unique_id=357355446]
+offset_left = 5.0
+offset_top = -14.0
+offset_right = 53.0
+offset_bottom = 20.0
+color = Color(0.43137255, 0.43137255, 0.43137255, 0.43137255)
+
+[node name="Powerup Icon" type="Sprite2D" parent="Menu" unique_id=66774946]
+position = Vector2(29, -4)
+texture = ExtResource("3_3qebb")
+
+[node name="Price Label" type="Label" parent="Menu" unique_id=1235134251]
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 53.0
+offset_bottom = 18.0
+theme_override_font_sizes/font_size = 10
+text = "150 coins"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Success SFX" type="AudioStreamPlayer" parent="." unique_id=1610889643]
+stream = ExtResource("4_iretx")
+
+[node name="Failure SFX" type="AudioStreamPlayer" parent="." unique_id=299564652]
+stream = ExtResource("4_gvaop")

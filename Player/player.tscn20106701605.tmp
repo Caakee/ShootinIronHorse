@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://cqhjulskmrw8g"]
+
+[ext_resource type="Script" uid="uid://cyenwukk0voiv" path="res://Player/Scripts/player.gd" id="1_k53q1"]
+[ext_resource type="Texture2D" uid="uid://cp7eudr6witvq" path="res://Player/Sprites/cowboy.png" id="2_k53q1"]
+[ext_resource type="Script" uid="uid://7nwv3g712j2h" path="res://Player/Scripts/camera_2d.gd" id="3_vtle1"]
+[ext_resource type="AudioStream" uid="uid://jbuye2abrv8m" path="res://Player/Sounds/jump.wav" id="4_od3ui"]
+[ext_resource type="Script" uid="uid://bjh8w2tx5m7l7" path="res://Player/Scripts/canvas_layer.gd" id="5_k53q1"]
+[ext_resource type="AudioStream" uid="uid://c1wivhmtuvmrg" path="res://Player/Sounds/dash sfx.mp3" id="5_vtle1"]
+[ext_resource type="AudioStream" uid="uid://b84j03cyu3y8d" path="res://Player/Sounds/revive sfx.wav" id="6_od3ui"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sh265"]
+size = Vector2(32, 32)
+
+[node name="player" type="CharacterBody2D" unique_id=273650232 groups=["player"]]
+z_index = 20
+collision_layer = 2
+script = ExtResource("1_k53q1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=739730592]
+texture_filter = 1
+position = Vector2(0, 16)
+texture = ExtResource("2_k53q1")
+offset = Vector2(0, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1335588462]
+shape = SubResource("RectangleShape2D_sh265")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=824132589]
+script = ExtResource("3_vtle1")
+
+[node name="Jump Buffer Timer" type="Timer" parent="." unique_id=118621679]
+wait_time = 0.08
+one_shot = true
+
+[node name="Coyote Timer" type="Timer" parent="." unique_id=1209673277]
+wait_time = 0.1
+one_shot = true
+
+[node name="Scroll Delay" type="Timer" parent="." unique_id=1727552067]
+wait_time = 0.08
+one_shot = true
+
+[node name="I-Frames" type="Timer" parent="." unique_id=1815511975]
+wait_time = 0.4
+one_shot = true
+
+[node name="Dash Recharge" type="Timer" parent="." unique_id=2004937221]
+wait_time = 2.0
+one_shot = true
+
+[node name="Jump SFX" type="AudioStreamPlayer" parent="." unique_id=1873762351]
+stream = ExtResource("4_od3ui")
+volume_db = -15.0
+
+[node name="Dash SFX" type="AudioStreamPlayer" parent="." unique_id=1432447690]
+stream = ExtResource("5_vtle1")
+
+[node name="Revive SFX" type="AudioStreamPlayer" parent="." unique_id=302532661]
+stream = ExtResource("6_od3ui")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1830018505]
+script = ExtResource("5_k53q1")
+
+[node name="Control" type="Control" parent="HUD" unique_id=1910795181]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Mag Label" type="Label" parent="HUD/Control" unique_id=1620802019]
+layout_mode = 0
+offset_left = 1134.0
+offset_top = 676.0
+offset_right = 1280.0
+offset_bottom = 699.0
+text = "MAG"
+horizontal_alignment = 2
+
+[node name="Stock Label" type="Label" parent="HUD/Control" unique_id=1267423924]
+layout_mode = 0
+offset_left = 1134.0
+offset_top = 697.0
+offset_right = 1280.0
+offset_bottom = 720.0
+text = "STOCK"
+horizontal_alignment = 2
+
+[node name="Ammo Line" type="Line2D" parent="HUD/Control" unique_id=251242003]
+position = Vector2(1263.0001, 699)
+scale = Vector2(26.500011, 1)
+points = PackedVector2Array(-0.8, 0, 0.6037674, 0)
+width = 1.0
+
+[connection signal="timeout" from="Dash Recharge" to="." method="_on_dash_recharge_timeout"]

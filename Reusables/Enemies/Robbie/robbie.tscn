@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bihij4myapmq6"]
+
+[ext_resource type="Script" uid="uid://dwjrgjqpychok" path="res://Reusables/Enemies/Robbie/robbie.gd" id="1_qx0vv"]
+[ext_resource type="Texture2D" uid="uid://bplkm3ghj8ln2" path="res://Reusables/Enemies/Robbie/robbie.png" id="2_xoycq"]
+[ext_resource type="PackedScene" uid="uid://b2oidk77m38y1" path="res://Reusables/Enemies/General/enemy_gun.tscn" id="3_mncpm"]
+[ext_resource type="Texture2D" uid="uid://dpgtxwxl0wva7" path="res://Reusables/Enemies/Robbie/robbie gun.png" id="4_xoycq"]
+
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qx0vv"]
+size = Vector2(20, 38)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xoycq"]
+height = 38.0
+
+[node name="robbie" type="CharacterBody2D" unique_id=1137002667 node_paths=PackedStringArray("sprite_2d", "hitbox")]
+collision_layer = 2
+script = ExtResource("1_qx0vv")
+sprite_2d = NodePath("Sprite2D")
+hitbox = NodePath("Area2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1724023298]
+position = Vector2(0, -5)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_xoycq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1230702482]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_qx0vv")
+
+[node name="Floor Raycast" type="RayCast2D" parent="." unique_id=1726831485]
+position = Vector2(11, 0)
+target_position = Vector2(0, 17)
+collision_mask = 5
+
+[node name="Turn Timer" type="Timer" parent="." unique_id=1927325224]
+autostart = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=28699155]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2086771269]
+position = Vector2(0, -3)
+shape = SubResource("CapsuleShape2D_xoycq")
+
+[node name="enemy_gun" parent="." unique_id=1912059134 node_paths=PackedStringArray("muzzle") instance=ExtResource("3_mncpm")]
+position = Vector2(2.2737368e-13, 2.842171e-14)
+scale = Vector2(1.0372071, 1.0797511)
+texture = ExtResource("4_xoycq")
+muzzle = NodePath("Marker2D")
+
+[node name="Marker2D" type="Marker2D" parent="enemy_gun" unique_id=137264231]
+position = Vector2(11.569531, -0.9261394)
+
+[connection signal="timeout" from="Turn Timer" to="." method="_on_turn_timer_timeout"]

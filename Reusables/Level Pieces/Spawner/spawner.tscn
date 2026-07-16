@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dov036457jw3g"]
+
+[ext_resource type="Script" uid="uid://71pxa8jtg0op" path="res://Reusables/Level Pieces/Spawner/spawner.gd" id="1_mjb0l"]
+
+[node name="spawner" type="Label" unique_id=1788466732]
+z_index = 10
+theme_override_font_sizes/font_size = 8
+text = "spawner"
+script = ExtResource("1_mjb0l")

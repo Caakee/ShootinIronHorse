@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://chx3qmfg0pwyg"
+path="res://.godot/imported/success.mp3-28a1852859c0c7148ccda6eba8969ff8.mp3str"
+
+[deps]
+
+source_file="res://Reusables/Level Pieces/Building/success.mp3"
+dest_files=["res://.godot/imported/success.mp3-28a1852859c0c7148ccda6eba8969ff8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

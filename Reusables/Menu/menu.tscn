@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://prp1epvvwe6w"]
+
+[ext_resource type="Script" uid="uid://bk64iwpjm0xcd" path="res://Reusables/Menu/menu.gd" id="1_nh1pc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mkler"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 1, 1, 1)
+border_color = Color(0.8819366, 0.88193655, 0.88193667, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jbc7t"]
+bg_color = Color(0.8646751, 0.86467516, 0.8646753, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.19793734, 0.19793719, 0.19793722, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="menu" type="Control" unique_id=1299277110]
+process_mode = 3
+z_index = 150
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_nh1pc")
+label_text = "TRAIN HOPPERS"
+town_button_text = "Start Game"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1501429449]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -33.0
+offset_right = 48.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=1101523124]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/Control" unique_id=1922764073]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = -23.0
+offset_right = 48.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "LABEL"
+horizontal_alignment = 1
+
+[node name="Town Button" type="Button" parent="VBoxContainer" unique_id=277532506]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_mkler")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jbc7t")
+text = "Town Button"
+
+[node name="Quit Button" type="Button" parent="VBoxContainer" unique_id=234648724]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_mkler")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jbc7t")
+text = "Quit Game"
+
+[connection signal="pressed" from="VBoxContainer/Town Button" to="." method="_on_town_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit Button" to="." method="_on_quit_button_pressed"]

@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://xryd8mxp57fg"]
+
+[ext_resource type="Script" uid="uid://b8op3xs4wvran" path="res://Reusables/Enemies/Drone/drone.gd" id="1_a8tft"]
+[ext_resource type="Texture2D" uid="uid://dxpg3rpy1o5do" path="res://Reusables/Enemies/Drone/drone.png" id="2_y0lqg"]
+[ext_resource type="PackedScene" uid="uid://b2oidk77m38y1" path="res://Reusables/Enemies/General/enemy_gun.tscn" id="3_y0lqg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y0lqg"]
+size = Vector2(28, 30)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y0lqg"]
+radius = 11.0
+
+[node name="drone" type="CharacterBody2D" unique_id=104218291 node_paths=PackedStringArray("sprite_2d", "hitbox")]
+collision_layer = 2
+script = ExtResource("1_a8tft")
+sprite_2d = NodePath("Sprite2D")
+hitbox = NodePath("Area2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1519021503]
+scale = Vector2(2, 2)
+texture = ExtResource("2_y0lqg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1858224678]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_y0lqg")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=84756350]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1813504826]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_y0lqg")
+
+[node name="enemy_gun" parent="." unique_id=1912059134 node_paths=PackedStringArray("muzzle") instance=ExtResource("3_y0lqg")]
+position = Vector2(0, 1)
+texture = null
+muzzle = NodePath("../muzzle")
+bullet = {
+"damage": 10.0,
+"despawn_time": 2.0,
+"group": "enemy_bullet",
+"size_multiplier": 2.0,
+"speed": 400.0,
+"sprite": "uid://d4dagwh28c8pt"
+}
+max_spread = 10.0
+max_mag = 15
+reload_time = 2.5
+firing_delay = 0.2
+shoot_sfx_stream = "uid://en3pro0wg1lv"
+shoot_sfx_db = -10.0
+
+[node name="muzzle" type="Marker2D" parent="." unique_id=1310344078]
+position = Vector2(0, 8)

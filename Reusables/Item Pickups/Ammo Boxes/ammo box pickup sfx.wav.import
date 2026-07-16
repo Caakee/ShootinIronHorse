@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cdiin8totdrju"
+path="res://.godot/imported/ammo box pickup sfx.wav-bfc22c7005ec1f5520be3a64d3b85155.sample"
+
+[deps]
+
+source_file="res://Reusables/Item Pickups/Ammo Boxes/ammo box pickup sfx.wav"
+dest_files=["res://.godot/imported/ammo box pickup sfx.wav-bfc22c7005ec1f5520be3a64d3b85155.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

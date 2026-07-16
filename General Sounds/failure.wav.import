@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dfiteu1bq8hwy"
+path="res://.godot/imported/failure.wav-345ce66c8936ab1e3acf40544532c85a.sample"
+
+[deps]
+
+source_file="res://General Sounds/failure.wav"
+dest_files=["res://.godot/imported/failure.wav-345ce66c8936ab1e3acf40544532c85a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
